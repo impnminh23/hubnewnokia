@@ -1,0 +1,812 @@
+-- ==========================================
+-- 🛡️ HCBB HUB v2.6 (FULL + OLEMAD NOCLIP + LUKA BV)
+-- ==========================================
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local UIS = game:GetService("UserInputService")
+local StarterGui = game:GetService("StarterGui")
+local VIM = game:GetService("VirtualInputManager")
+local TextChatService = game:GetService("TextChatService")
+local TeleportService = game:GetService("TeleportService")
+local GuiService = game:GetService("GuiService")
+
+local Player = Players.LocalPlayer
+
+local AntiKickActive = true
+local AntiBanActive = true
+local AutoRejoinActive = true
+local KickAttemptCount = 0
+
+local CombatRemote, ActionRemote = nil, nil
+
+local function RefreshRemotes()
+    pcall(function()
+        CombatRemote = RS:FindFirstChild("CombatRemote") or RS:WaitForChild("CombatRemote", 2)
+        ActionRemote = RS:FindFirstChild("ActionRemote") or RS:WaitForChild("ActionRemote", 2)
+        
+        if not CombatRemote and RS:FindFirstChild("Remotes") then
+            CombatRemote = RS.Remotes:FindFirstChild("CombatRemote")
+        end
+        if not ActionRemote and RS:FindFirstChild("Remotes") then
+            ActionRemote = RS.Remotes:FindFirstChild("ActionRemote")
+        end
+    end)
+end
+
+RefreshRemotes()
+
+local function Notification(title, text)
+    pcall(function()
+        StarterGui:SetCore("SendNotification", {
+            Title = title,
+            Text = text,
+            Duration = 3
+        })
+    end)
+end
+
+pcall(function()
+    GuiService.ErrorMessageChanged:Connect(function()
+        if not AutoRejoinActive then return end
+        task.wait(0.3)
+        Notification("⚡ HỒI SINH", "Đang tự động kết nối lại vào phòng...")
+        task.wait(0.5)
+        
+        if #Players:GetPlayers() <= 1 then
+            TeleportService:Teleport(game.PlaceId, Player)
+        else
+            TeleportService:TeleportToPlaceInstance(game.PlaceId, game.JobId, Player)
+        end
+    end)
+end)
+
+-- Biến lưu danh sách bảo vệ người chơi (Hệ thống Luka BV tích hợp)
+local ProtectedPlayers = {}
+local SelectedProtectPlayer = nil
+
+local namecallHook
+local indexHook
+
+local function isOurClosure()
+    if checkcaller and checkcaller() then return true end
+    return false
+end
+
+if hookmetamethod then
+    namecallHook = hookmetamethod(game, "__namecall", newcclosure(function(self, ...)
+        if isOurClosure() then 
+            return namecallHook(self, ...) 
+        end
+        
+        local method = getnamecallmethod()
+        local args = {...}
+        
+        if (method == "Kick" or method == "kick") and AntiKickActive then
+            KickAttemptCount = KickAttemptCount + 1
+            Notification("🛡️ ANTI-KICK VIP", "Đã bẻ gãy lệnh Kick! ("..KickAttemptCount..")")
+            return nil
+        end
+        
+        if method == "FireServer" or method == "InvokeServer" then
+            for _, p in pairs(ProtectedPlayers) do
+                if p and p.Character then
+                    for _, arg in pairs(args) do
+                        if arg == p
+                        or arg == p.Character
+                        or (type(arg) == "table" and rawget(arg, "Instance") == p.Character) then
+                            return nil
+                        end
+                    end
+                end
+            end
+        end
+        
+        if (method == "FireServer" or method == "InvokeServer") and AntiBanActive then
+            local success, objName = pcall(function() return self.Name end)
+            local successClass, className = pcall(function() return self.ClassName end)
+            
+            if success and successClass and (className == "RemoteEvent" or className == "RemoteFunction") then
+                local rName = string.lower(objName)
+                
+                if rName:find("ban") or rName:find("kick") or rName:find("detect") or 
+                   rName:find("cheat") or rName:find("check") or rName:find("flag") or
+                   rName:find("report") or rName:find("exploit") or rName:find("anticheat") or
+                   rName:find("movement") or rName:find("abnormal") or rName:find("velocity") or
+                   rName:find("teleport") or rName:find("walkspeed") or rName:find("noclip") or 
+                   rName:find("clip") or rName:find("collision") or rName:find("security") or
+                   rName:find("punish") or rName:find("payload") or rName:find("data") then
+                    return nil 
+                end
+            end
+        end
+        
+        return namecallHook(self, ...)
+    end))
+
+    indexHook = hookmetamethod(game, "__index", newcclosure(function(self, key)
+        if not isOurClosure() and (key == "Kick" or key == "kick") and AntiKickActive then
+            return newcclosure(function() return nil end)
+        end
+        return indexHook(self, key)
+    end))
+end
+
+local CurrentWS = 45 
+local IsTelePro, IsNoclip, IsInfJump, IsSpeedHack = false, false, true, false
+local OX, OY, OZ = 0, 3, 2
+local IsHitboxAll, HBS, IgnoreList = true, 28, {}
+local AutoFarmActive, SpamEActive = false, false
+local IsForceRespawn = false
+local BMode = 1 
+
+local GalaxyImpactActive = false
+local CombatConnection = nil
+local IsBlockComboActive = false
+local IsSpinActive = false
+local SpinSpeed = 30 
+local IsFlyActive = false
+local FlySpeed = 25
+
+local SelectedTargetPlayer = nil
+local HasResetOnTeleport = false
+local AutoResetOnTargetDead = true 
+local TargetWasAlive = false
+local HasFiredM2OnTele = false
+
+task.spawn(function()
+    Notification("HCBB HUB v2.6", "script đã được kích hoạt")
+end)
+
+-- ==========================================
+-- 🧩 TÍCH HỢP HỆ THỐNG NOCLIP CHUẨN OLEMAD ADMIN
+-- ==========================================
+RunService.Stepped:Connect(function()
+    if IsNoclip then
+        local c = Player.Character
+        if c then
+            for _, p in ipairs(c:GetDescendants()) do
+                if p:IsA("BasePart") and p.CanCollide then
+                    p.CanCollide = false
+                end
+            end
+        end
+    end
+end)
+
+local function ForceResetPlayer()
+    pcall(function()
+        local char = Player.Character
+        if char then
+            local hum = char:FindFirstChildOfClass("Humanoid")
+            if hum then
+                hum.Health = 0
+                hum:ChangeState(Enum.HumanoidStateType.Dead)
+            end
+            char:BreakJoints()
+        end
+    end)
+end
+
+local function DoubleResetPlayer()
+    task.spawn(function()
+        ForceResetPlayer()
+        task.wait(0.15)
+        ForceResetPlayer()
+    end)
+end
+
+local function FireM2Once()
+    pcall(function()
+        if CombatRemote then
+            CombatRemote:FireServer("M2")
+            CombatRemote:FireServer("HeavyAttack")
+            CombatRemote:FireServer("Skill2")
+        end
+        if ActionRemote then
+            ActionRemote:FireServer("M2")
+            ActionRemote:FireServer("HeavyAttack")
+        end
+    end)
+end
+
+local SG = Instance.new("ScreenGui")
+SG.Name = "Galaxy_Impact_UI_" .. math.random(1000, 9999)
+SG.ResetOnSpawn = false
+
+if gethui then
+    SG.Parent = gethui()
+elseif syn and syn.protect_gui then
+    syn.protect_gui(SG)
+    SG.Parent = game.CoreGui
+else
+    SG.Parent = game.CoreGui
+end
+
+local Main = Instance.new("Frame", SG); Main.Size = UDim2.new(0, 360, 0, 530); Main.Position = UDim2.new(0.5, -180, 0.5, -265); Main.BackgroundColor3 = Color3.fromRGB(15, 15, 25); Main.Visible = true; Main.Active = true; Main.Draggable = true; Instance.new("UICorner", Main)
+local Toggle = Instance.new("TextButton", SG); Toggle.Size = UDim2.new(0, 50, 0, 50); Toggle.Position = UDim2.new(0, 10, 0.5, -25); Toggle.Text = "GI"; Toggle.BackgroundColor3 = Color3.fromRGB(30, 30, 45); Toggle.TextColor3 = Color3.fromRGB(100, 200, 255); Toggle.TextSize = 16; Instance.new("UICorner", Toggle).CornerRadius = UDim.new(1, 0)
+local Title = Instance.new("TextLabel", Main); Title.Size = UDim2.new(1, 0, 0, 40); Title.Text = "HCBB HUB V2.6 (by loki)"; Title.BackgroundTransparency = 1; Title.TextColor3 = Color3.fromRGB(100, 200, 255); Title.Font = Enum.Font.GothamBlack; Title.TextSize = 14
+
+local Tabs, Frames = {}, {}
+local TabNames = {"TARGET", "BẢO VỆ", "KHÁC", "INFO"}
+for i = 1, 4 do
+    local width = (i == 4) and 75 or 85
+    local posX = (i - 1) * 88 + 10
+    local b = Instance.new("TextButton", Main); b.Size = UDim2.new(0, width, 0, 34); b.Position = UDim2.new(0, posX, 0, 42); b.Text = TabNames[i]; b.BackgroundColor3 = Color3.fromRGB(25, 25, 45); b.TextColor3 = Color3.fromRGB(200, 220, 255); b.Font = Enum.Font.GothamBlack; b.TextSize = 14; Instance.new("UICorner", b); Tabs[i] = b
+    local f = Instance.new("Frame", Main); f.Size = UDim2.new(1, -20, 1, -85); f.Position = UDim2.new(0, 10, 0, 80); f.Visible = (i == 1); f.BackgroundTransparency = 1; Frames[i] = f
+end
+
+local function Btn(p, t, y, w, c) local b = Instance.new("TextButton", p); b.Size = UDim2.new(0, w or 340, 0, 30); b.Position = UDim2.new(0, 0, 0, y); b.Text = t; b.BackgroundColor3 = c; b.TextColor3 = Color3.new(1, 1, 1); b.TextSize = 14; b.Font = Enum.Font.GothamSemibold; Instance.new("UICorner", b); return b end
+local function Adj(p, y) local l = Instance.new("TextLabel", p); l.Size = UDim2.new(0, 140, 0, 30); l.Position = UDim2.new(0, 100, 0, y); l.BackgroundColor3 = Color3.fromRGB(25, 25, 35); l.TextColor3 = Color3.new(1, 1, 1); l.TextSize = 14; l.Font = Enum.Font.GothamBold; Instance.new("UICorner", l); local d = Btn(p, "-", y, 90, Color3.fromRGB(50, 50, 80)); d.Position = UDim2.new(0, 0, 0, y); d.TextSize = 16; local u = Btn(p, "+", y, 90, Color3.fromRGB(80, 80, 150)); u.Position = UDim2.new(0, 250, 0, y); u.TextSize = 16; return l, d, u end
+
+-- TAB 1: TARGET
+local inT = Instance.new("TextBox", Frames[1]); inT.Size = UDim2.new(0, 340, 0, 28); inT.Position = UDim2.new(0, 0, 0, 0); inT.PlaceholderText = "NHẬP TÊN MỤC TIÊU TELEPORT..."; inT.Text = ""; inT.BackgroundColor3 = Color3.fromRGB(30, 30, 40); inT.TextColor3 = Color3.new(1, 1, 1); inT.TextSize = 13; Instance.new("UICorner", inT)
+
+local TargetScroll = Instance.new("ScrollingFrame", Frames[1]); TargetScroll.Size = UDim2.new(0, 340, 0, 75); TargetScroll.Position = UDim2.new(0, 0, 0, 30); TargetScroll.BackgroundColor3 = Color3.fromRGB(20, 20, 30); TargetScroll.ScrollBarThickness = 5; TargetScroll.Visible = true; Instance.new("UICorner", TargetScroll)
+local TargetListLayout = Instance.new("UIListLayout", TargetScroll)
+
+local function UpdateTargetDropdown()
+    for _, v in pairs(TargetScroll:GetChildren()) do if v:IsA("TextButton") then v:Destroy() end end
+    for _, p in pairs(Players:GetPlayers()) do
+        if p ~= Player then
+            local tb = Instance.new("TextButton", TargetScroll)
+            tb.Size = UDim2.new(1, -5, 0, 24)
+            tb.Text = p.DisplayName .. " (@" .. p.Name .. ")"
+            tb.TextSize = 12
+            if SelectedTargetPlayer == p then
+                tb.BackgroundColor3 = Color3.fromRGB(0, 100, 150)
+            else
+                tb.BackgroundColor3 = Color3.fromRGB(35, 35, 45)
+            end
+            tb.TextColor3 = Color3.new(1, 1, 1)
+            Instance.new("UICorner", tb)
+            
+            tb.MouseButton1Click:Connect(function()
+                SelectedTargetPlayer = p
+                inT.Text = p.Name
+                TargetWasAlive = false
+                HasFiredM2OnTele = false
+                UpdateTargetDropdown()
+            end)
+        end
+    end
+    TargetScroll.CanvasSize = UDim2.new(0, 0, 0, TargetListLayout.AbsoluteContentSize.Y)
+end
+
+local bTele = Btn(Frames[1], "TELEPORT AN TOÀN: [ TẮT ]", 108, 340, Color3.fromRGB(80, 30, 30))
+local bMode = Btn(Frames[1], "CHẾ ĐỘ: LỆCH TỌA ĐỘ", 142, 340, Color3.fromRGB(30, 50, 100))
+local xl, xd, xu = Adj(Frames[1], 176); local yl, yd, yu = Adj(Frames[1], 210); local zl, zd, zu = Adj(Frames[1], 244)
+
+local bM1Menu = Btn(Frames[1], "GALAXY IMPACT: [ TẮT ]", 280, 340, Color3.fromRGB(100, 60, 0))
+local bBlockCombo = Btn(Frames[1], "SPAM BLOCK 2 LẦN: [ TẮT ]", 314, 340, Color3.fromRGB(80, 40, 120))
+
+-- TAB 2: BẢO VỆ
+local bHB = Btn(Frames[2], " HITBOX: BẬT", 0, 340, Color3.fromRGB(30, 120, 50)); local hl, hd, hu = Adj(Frames[2], 35)
+local bProtect = Btn(Frames[2], "BẢO VỆ MỤC TIÊU CHỈ ĐỊNH: [ TẮT ]", 70, 340, Color3.fromRGB(50, 80, 120))
+
+local Scroll = Instance.new("ScrollingFrame", Frames[2]); Scroll.Size = UDim2.new(1, 0, 1, -110); Scroll.Position = UDim2.new(0, 0, 0, 105); Scroll.BackgroundColor3 = Color3.fromRGB(20, 20, 30); Scroll.ScrollBarThickness = 6; local Layout = Instance.new("UIListLayout", Scroll)
+
+local function UpdateList() 
+    for _, v in pairs(Scroll:GetChildren()) do if v:IsA("TextButton") then v:Destroy() end end
+    for _, p in pairs(Players:GetPlayers()) do 
+        if p ~= Player then 
+            local b = Instance.new("TextButton", Scroll); b.Size = UDim2.new(1, -10, 0, 30)
+            
+            local statusText = p.DisplayName
+            local bgCol = Color3.fromRGB(40, 40, 50)
+            
+            local isProtected = table.find(ProtectedPlayers, p) ~= nil
+            if SelectedProtectPlayer == p then
+                if isProtected then
+                    statusText = p.DisplayName .. " [🛡️ ĐANG BẢO VỆ]"
+                    bgCol = Color3.fromRGB(30, 100, 180)
+                else
+                    statusText = p.DisplayName .. " [🎯 ĐÃ CHỌN ĐỂ BV]"
+                    bgCol = Color3.fromRGB(100, 80, 40)
+                end
+            elseif isProtected then
+                statusText = p.DisplayName .. " [🛡️ ĐANG BẢO VỆ]"
+                bgCol = Color3.fromRGB(30, 100, 180)
+            elseif IgnoreList[p.Name] then
+                statusText = p.DisplayName .. " [⚠️ IGNORE]"
+                bgCol = Color3.fromRGB(150, 50, 50)
+            end
+            
+            b.Text = statusText
+            b.TextSize = 13
+            b.BackgroundColor3 = bgCol
+            b.TextColor3 = Color3.new(1, 1, 1)
+            Instance.new("UICorner", b)
+            
+            b.MouseButton1Click:Connect(function() 
+                SelectedProtectPlayer = p
+                UpdateList() 
+            end) 
+        end 
+    end
+    Scroll.CanvasSize = UDim2.new(0, 0, 0, Layout.AbsoluteContentSize.Y) 
+end
+
+bProtect.MouseButton1Click:Connect(function()
+    if SelectedProtectPlayer then
+        local foundIndex = table.find(ProtectedPlayers, SelectedProtectPlayer)
+        if foundIndex then
+            table.remove(ProtectedPlayers, foundIndex)
+            Notification("🛡️ BẢO VỆ", "Đã tắt bảo vệ cho: " .. SelectedProtectPlayer.DisplayName)
+        else
+            table.insert(ProtectedPlayers, SelectedProtectPlayer)
+            Notification("🛡️ BẢO VỆ", "Đã bật bảo vệ, không thể đánh: " .. SelectedProtectPlayer.DisplayName)
+        end
+        
+        local isProtActive = #ProtectedPlayers > 0
+        bProtect.Text = isProtActive and ("BẢO VỆ MỤC TIÊU CHỈ ĐỊNH: [ BẬT ("..#ProtectedPlayers..") ]") or "BẢO VỆ MỤC TIÊU CHỈ ĐỊNH: [ TẮT ]"
+        bProtect.BackgroundColor3 = isProtActive and Color3.fromRGB(0, 150, 100) or Color3.fromRGB(50, 80, 120)
+        UpdateList()
+    else
+        Notification("⚠️ LƯU Ý", "Hãy nhấn chọn một người chơi trong danh sách bên dưới trước!")
+    end
+end)
+
+-- TAB 3: KHÁC
+local bWS = Btn(Frames[3], "SPEED", 0, 340, Color3.fromRGB(100, 30, 100)); local wl, wd, wu = Adj(Frames[3], 35)
+local bFly = Btn(Frames[3], "BAY (FLY): TẮT", 70, 340, Color3.fromRGB(80, 30, 80)); local fll, fld, flu = Adj(Frames[3], 105)
+local bNc = Btn(Frames[3], "XUYÊN TƯỜNG (OLEMAD): TẮT", 140, 165, Color3.fromRGB(45, 45, 55))
+local bIf = Btn(Frames[3], "INF JUMP", 140, 165, Color3.fromRGB(30, 80, 50)); bIf.Position = UDim2.new(0, 175, 0, 140)
+local bFarm = Btn(Frames[3], "TỰ ĐỘNG LAU XE", 175, 340, Color3.fromRGB(150, 30, 30))
+local bE = Btn(Frames[3], "TỰ ĐỘNG E", 210, 340, Color3.fromRGB(150, 30, 30))
+
+local bSpin = Btn(Frames[3], "(SPIN): TẮT", 245, 340, Color3.fromRGB(80, 30, 80))
+local sl, sd, su = Adj(Frames[3], 280)
+
+local bForceReset = Btn(Frames[3], "ĐÚP RESET NHÂN VẬT (2 LẦN)", 315, 340, Color3.fromRGB(150, 40, 40))
+
+-- TAB 4: INFO
+local infoLabel = Instance.new("TextLabel", Frames[4])
+infoLabel.Size = UDim2.new(1, 0, 0, 160)
+infoLabel.Position = UDim2.new(0, 0, 0, 20)
+infoLabel.Text = "HCBB HUB v2.6 : Đã tích hợp Noclip mượt mà từ Olemad Admin và hệ thống bảo vệ (BV) Luka. Hỗ trợ lệnh chat: ;luka bv [tên] và ;luka unbv [tên]."
+infoLabel.Font = Enum.Font.GothamBold
+infoLabel.TextSize = 13
+infoLabel.TextColor3 = Color3.fromRGB(50, 200, 50)
+infoLabel.BackgroundTransparency = 1
+infoLabel.TextWrapped = true
+
+local function UI() 
+    local modes = {"LỆCH TỌA ĐỘ", "LƠ LỬNG TRÊN ĐẦU", "XOAY TRÒN QUANH MỤC TIÊU", "TP XOAY VÒNG", "TELEPORT 6 HƯỚNG (AUTO M2 + RESET)"}
+    bMode.Text = "CHẾ ĐỘ: " .. modes[BMode]
+    
+    bTele.Text = "TELEPORT AN TOÀN: " .. (IsTelePro and "[ BẬT ]" or "[ TẮT ]")
+    bTele.BackgroundColor3 = IsTelePro and Color3.fromRGB(0, 150, 0) or Color3.fromRGB(80, 30, 30)
+    
+    bM1Menu.Text = "GALAXY IMPACT: " .. (GalaxyImpactActive and "[ BẬT ]" or "[ TẮT ]")
+    bM1Menu.BackgroundColor3 = GalaxyImpactActive and Color3.fromRGB(0, 150, 100) or Color3.fromRGB(100, 60, 0)
+
+    bBlockCombo.Text = "SPAM BLOCK 2 LẦN: " .. (IsBlockComboActive and "[ BẬT ]" or "[ TẮT ]")
+    bBlockCombo.BackgroundColor3 = IsBlockComboActive and Color3.fromRGB(0, 150, 100) or Color3.fromRGB(80, 40, 120)
+
+    bWS.Text = "SPEED " .. (IsSpeedHack and "[ BẬT ]" or "[ TẮT ]")
+    bWS.BackgroundColor3 = IsSpeedHack and Color3.fromRGB(150, 50, 150) or Color3.fromRGB(100, 30, 100)
+    
+    bFly.Text = "BAY (FLY): " .. (IsFlyActive and "BẬT" or "TẮT")
+    bFly.BackgroundColor3 = IsFlyActive and Color3.fromRGB(0, 150, 150) or Color3.fromRGB(80, 30, 80)
+
+    bNc.Text = "XUYÊN TƯỜNG: " .. (IsNoclip and "BẬT" or "TẮT")
+    bNc.BackgroundColor3 = IsNoclip and Color3.fromRGB(0, 150, 80) or Color3.fromRGB(45, 45, 55)
+    
+    bIf.Text = "INF JUMP: " .. (IsInfJump and "BẬT" or "TẮT")
+    bIf.BackgroundColor3 = IsInfJump and Color3.fromRGB(0, 150, 80) or Color3.fromRGB(30, 80, 50)
+    
+    bFarm.BackgroundColor3 = AutoFarmActive and Color3.fromRGB(0, 150, 0) or Color3.fromRGB(150, 30, 30)
+    bE.BackgroundColor3 = SpamEActive and Color3.fromRGB(0, 150, 0) or Color3.fromRGB(150, 30, 30)
+    
+    bSpin.Text = "SPIN: " .. (IsSpinActive and "BẬT" or "TẮT")
+    bSpin.BackgroundColor3 = IsSpinActive and Color3.fromRGB(150, 0, 150) or Color3.fromRGB(80, 30, 80)
+
+    bHB.Text = IsHitboxAll and "GALAXY HITBOX: BẬT" or "GALAXY HITBOX: TẮT"
+    bHB.BackgroundColor3 = IsHitboxAll and Color3.fromRGB(30, 120, 50) or Color3.fromRGB(80, 80, 120)
+    
+    wl.Text = "T/ĐỘ " .. CurrentWS
+    fll.Text = "FLY " .. FlySpeed
+    xl.Text = "X " .. OX; yl.Text = "Y " .. OY; zl.Text = "Z " .. OZ
+    hl.Text = "HB " .. HBS 
+    sl.Text = "SPIN " .. SpinSpeed
+end
+
+Toggle.MouseButton1Click:Connect(function() Main.Visible = not Main.Visible end)
+for i, b in pairs(Tabs) do b.MouseButton1Click:Connect(function() for j, f in pairs(Frames) do f.Visible = (j == i) end end) end
+
+inT.FocusLost:Connect(function()
+    local s = inT.Text:lower()
+    SelectedTargetPlayer = nil
+    TargetWasAlive = false
+    HasFiredM2OnTele = false
+    for _, p in pairs(Players:GetPlayers()) do
+        if p ~= Player and (p.Name:lower():find(s, 1, true) or p.DisplayName:lower():find(s, 1, true)) then
+            SelectedTargetPlayer = p
+            break
+        end
+    end
+    UpdateTargetDropdown()
+end)
+
+bTele.MouseButton1Click:Connect(function() 
+    IsTelePro = not IsTelePro
+    if IsTelePro then 
+        HasResetOnTeleport = false 
+        TargetWasAlive = false
+        HasFiredM2OnTele = false
+    end
+    UI() 
+end)
+
+bMode.MouseButton1Click:Connect(function() BMode = (BMode % 5) + 1; UI() end)
+
+local function StartGalaxyImpact()
+    if GalaxyImpactActive then return end
+    GalaxyImpactActive = true
+    
+    if CombatConnection then
+        CombatConnection:Disconnect()
+        CombatConnection = nil
+    end
+
+    CombatConnection = RunService.RenderStepped:Connect(function()
+        if not GalaxyImpactActive then return end
+        
+        pcall(function()
+            if CombatRemote then 
+                CombatRemote:FireServer("M1") 
+                CombatRemote:FireServer("Attack")
+            end
+            if ActionRemote then 
+                ActionRemote:FireServer("M1") 
+            end
+        end)
+    end)
+
+    Notification("HCBB HUB", "Đã TĂNG TỐC MAX Galaxy Impact [Sát thương cực đại]!")
+    UI()
+end
+
+local function StopGalaxyImpact()
+    GalaxyImpactActive = false
+    if CombatConnection then
+        CombatConnection:Disconnect()
+        CombatConnection = nil
+    end
+    Notification("HCBB HUB", "Đã TẮT Galaxy Impact!")
+    UI()
+end
+
+bM1Menu.MouseButton1Click:Connect(function() 
+    if not GalaxyImpactActive then StartGalaxyImpact() else StopGalaxyImpact() end
+end)
+
+bBlockCombo.MouseButton1Click:Connect(function()
+    IsBlockComboActive = not IsBlockComboActive
+    UI()
+    if not IsBlockComboActive and CombatRemote then
+        pcall(function()
+            CombatRemote:FireServer("Block", false)
+            if ActionRemote then ActionRemote:FireServer("Block", false) end
+        end)
+    end
+end)
+
+bWS.MouseButton1Click:Connect(function() IsSpeedHack = not IsSpeedHack; UI() end)
+
+bFly.MouseButton1Click:Connect(function() 
+    IsFlyActive = not IsFlyActive
+    local char = Player.Character
+    if char then
+        local hum = char:FindFirstChildOfClass("Humanoid")
+        if hum then hum.PlatformStand = IsFlyActive end
+    end
+    UI() 
+end)
+
+bNc.MouseButton1Click:Connect(function() 
+    IsNoclip = not IsNoclip
+    if not IsNoclip then
+        local char = Player.Character
+        if char then
+            for _, p in ipairs(char:GetDescendants()) do
+                if p:IsA("BasePart") and p.Name ~= "HumanoidRootPart" then 
+                    p.CanCollide = true 
+                end
+            end
+        end
+    end
+    UI() 
+end)
+
+bIf.MouseButton1Click:Connect(function() 
+    IsInfJump = not IsInfJump
+    UI() 
+end)
+
+bHB.MouseButton1Click:Connect(function() IsHitboxAll = not IsHitboxAll; UI() end)
+hu.MouseButton1Click:Connect(function() HBS = math.min(100, HBS + 2); UI() end)
+hd.MouseButton1Click:Connect(function() HBS = math.max(2, HBS - 2); UI() end)
+
+bFarm.MouseButton1Click:Connect(function() AutoFarmActive = not AutoFarmActive; UI() end)
+bE.MouseButton1Click:Connect(function() SpamEActive = not SpamEActive; UI() end)
+
+local function SetCharacterEffects(char, state)
+    pcall(function()
+        for _, obj in pairs(char:GetDescendants()) do
+            if obj:IsA("ParticleEmitter") or obj:IsA("Trail") or obj:IsA("Fire") or obj:IsA("Sparkles") or obj:IsA("Smoke") or obj:IsA("Beam") or obj:IsA("Highlight") then
+                obj.Enabled = not state
+            end
+        end
+    end)
+end
+
+bSpin.MouseButton1Click:Connect(function() 
+    IsSpinActive = not IsSpinActive
+    local char = Player.Character
+    if char then
+        local hum = char:FindFirstChildOfClass("Humanoid")
+        if hum then hum.AutoRotate = not IsSpinActive end
+        SetCharacterEffects(char, IsSpinActive)
+    end
+    UI() 
+end)
+
+bForceReset.MouseButton1Click:Connect(function() DoubleResetPlayer() end)
+
+wu.MouseButton1Click:Connect(function() CurrentWS += 5; UI() end)
+wd.MouseButton1Click:Connect(function() CurrentWS = math.max(16, CurrentWS - 5); UI() end)
+flu.MouseButton1Click:Connect(function() FlySpeed += 5; UI() end)
+fld.MouseButton1Click:Connect(function() FlySpeed = math.max(10, FlySpeed - 5); UI() end)
+
+xu.MouseButton1Click:Connect(function() OX += 1; UI() end); xd.MouseButton1Click:Connect(function() OX -= 1; UI() end)
+yu.MouseButton1Click:Connect(function() OY += 1; UI() end); yd.MouseButton1Click:Connect(function() OY -= 1; UI() end)
+zu.MouseButton1Click:Connect(function() OZ += 1; UI() end); zd.MouseButton1Click:Connect(function() OZ -= 1; UI() end)
+
+su.MouseButton1Click:Connect(function() SpinSpeed += 5; UI() end)
+sd.MouseButton1Click:Connect(function() SpinSpeed = math.max(5, SpinSpeed - 5); UI() end)
+
+Player.Chatted:Connect(function(msg)
+    local args = msg:split(" ")
+    if args[1]:lower() == ";luka" then
+        local cmd = args[2] and args[2]:lower()
+        local val = args[3]
+
+        if cmd == "bv" and val then
+            for _, p in pairs(Players:GetPlayers()) do
+                if p.Name:lower():find(val:lower()) or p.DisplayName:lower():find(val:lower()) then
+                    if not table.find(ProtectedPlayers, p) then
+                        table.insert(ProtectedPlayers, p)
+                        Notification("WHITELIST", "Đã thêm bảo vệ: " .. p.DisplayName)
+                        UpdateList()
+                    end
+                    break
+                end
+            end
+        elseif cmd == "unbv" and val then
+            for i, p in pairs(ProtectedPlayers) do
+                if p.Name:lower():find(val:lower()) or p.DisplayName:lower():find(val:lower()) then
+                    table.remove(ProtectedPlayers, i)
+                    Notification("WHITELIST", "Đã gỡ bảo vệ: " .. p.DisplayName)
+                    UpdateList()
+                    break
+                end
+            end
+        end
+    end
+end)
+
+local Tele6Angle = 0
+local Tele6DirectionIndex = 1
+local AntiBanJitter = 0
+
+local InfJumpConnection
+InfJumpConnection = UIS.JumpRequest:Connect(function()
+    if IsInfJump and not IsFlyActive then
+        local c = Player.Character
+        if c then
+            local hum = c:FindFirstChildOfClass("Humanoid")
+            local hrp = c:FindFirstChild("HumanoidRootPart")
+            if hum and hrp then
+                hum:ChangeState(Enum.HumanoidStateType.Jumping)
+                hrp.AssemblyLinearVelocity = Vector3.new(hrp.AssemblyLinearVelocity.X, 35, hrp.AssemblyLinearVelocity.Z)
+            end
+        end
+    end
+end)
+
+RunService.Heartbeat:Connect(function(dt)
+    local c = Player.Character
+    if not c then return end
+    local hrp = c:FindFirstChild("HumanoidRootPart")
+    local hum = c:FindFirstChildOfClass("Humanoid")
+    if not hrp or not hum then return end
+
+    if IsSpinActive then
+        hum.AutoRotate = false
+        hrp.CFrame = hrp.CFrame * CFrame.Angles(0, math.rad(SpinSpeed), 0)
+        SetCharacterEffects(c, true)
+    end
+
+    if IsSpeedHack and hum.MoveDirection.Magnitude > 0 then
+        local targetVel = hum.MoveDirection * CurrentWS
+        hrp.AssemblyLinearVelocity = Vector3.new(targetVel.X, hrp.AssemblyLinearVelocity.Y, targetVel.Z)
+    end
+
+    if IsFlyActive then
+        hum.PlatformStand = true
+        local cam = workspace.CurrentCamera
+        local moveDir = Vector3.new()
+        
+        if UIS:IsKeyDown(Enum.KeyCode.W) then moveDir += cam.CFrame.LookVector end
+        if UIS:IsKeyDown(Enum.KeyCode.S) then moveDir -= cam.CFrame.LookVector end
+        if UIS:IsKeyDown(Enum.KeyCode.A) then moveDir -= cam.CFrame.RightVector end
+        if UIS:IsKeyDown(Enum.KeyCode.D) then moveDir += cam.CFrame.RightVector end
+        if UIS:IsKeyDown(Enum.KeyCode.Space) then moveDir += Vector3.new(0, 1, 0) end
+        if UIS:IsKeyDown(Enum.KeyCode.LeftControl) then moveDir -= Vector3.new(0, 1, 0) end
+        
+        if moveDir.Magnitude > 0 then
+            local targetPos = hrp.Position + (moveDir.Unit * FlySpeed * dt)
+            hrp.CFrame = CFrame.new(targetPos, targetPos + cam.CFrame.LookVector)
+        end
+        hrp.AssemblyLinearVelocity = Vector3.new(0, 0, 0)
+        hrp.AssemblyAngularVelocity = Vector3.new(0, 0, 0)
+    else
+        if hum.PlatformStand and not IsTelePro then
+            hum.PlatformStand = false
+        end
+    end
+
+    if IsTelePro or IsFlyActive then 
+        for _, v in pairs(c:GetChildren()) do 
+            if v:IsA("BasePart") then v.CanCollide = false end 
+        end 
+    end
+    
+    if IsTelePro then
+        if not HasResetOnTeleport then
+            HasResetOnTeleport = true
+            DoubleResetPlayer()
+            return
+        end
+
+        local t = SelectedTargetPlayer
+        if t then
+            local tChar = t.Character
+            local tHum = tChar and tChar:FindFirstChildOfClass("Humanoid")
+            local tHrp = tChar and tChar:FindFirstChild("HumanoidRootPart")
+
+            if tHum and tHrp and tHum.Health > 0 then
+                TargetWasAlive = true
+                
+                if not HasFiredM2OnTele then
+                    HasFiredM2OnTele = true
+                    task.spawn(function()
+                        task.wait(0.1)
+                        FireM2Once()
+                    end)
+                end
+
+                local targetCFrame
+                
+                if BMode == 1 then 
+                    targetCFrame = tHrp.CFrame * CFrame.new(OX, OY, OZ)
+                elseif BMode == 2 then 
+                    targetCFrame = tHrp.CFrame * CFrame.new(0, OY + 5, 0)
+                elseif BMode == 3 then 
+                    local tm = tick() * 3.5 
+                    local radius = 4.5     
+                    targetCFrame = tHrp.CFrame * CFrame.new(math.sin(tm) * radius, OY, math.cos(tm) * radius)
+                    targetCFrame = CFrame.new(targetCFrame.Position, tHrp.Position)
+                elseif BMode == 4 then 
+                    Tele6Angle = (Tele6Angle + 0.15) % (2 * math.pi)
+                    local radius = 4.8
+                    local x = math.cos(Tele6Angle) * radius + OX
+                    local z = math.sin(Tele6Angle) * radius + OZ
+                    local y = 2.5 + OY
+                    local targetPos = tHrp.Position + Vector3.new(x, y, z)
+                    targetCFrame = CFrame.new(targetPos, tHrp.Position)
+                else
+                    AntiBanJitter = (AntiBanJitter + 1) % 15
+                    local microRandomizer = (AntiBanJitter == 0) and (math.random(-5, 5) * 0.01) or 0
+                    
+                    local closeDist = 2.2
+                    local offsets = {
+                        Vector3.new(microRandomizer, math.max(OY, 2), -closeDist + -OZ * 0.3),
+                        Vector3.new(0, math.max(OY, 2), closeDist + OZ * 0.3),
+                        Vector3.new(-closeDist + -OX * 0.3, math.max(OY, 2), 0),
+                        Vector3.new(closeDist + OX * 0.3, math.max(OY, 2), microRandomizer),
+                        Vector3.new(0, math.max(OY, 2) + closeDist, microRandomizer),
+                        Vector3.new(microRandomizer, math.max(OY, 2) - closeDist, 0)
+                    }
+                    
+                    Tele6DirectionIndex = math.floor(tick() * 3.8) % #offsets + 1
+                    targetCFrame = tHrp.CFrame + offsets[Tele6DirectionIndex]
+                    targetCFrame = CFrame.new(targetCFrame.Position, tHrp.Position)
+                end
+                
+                if targetCFrame.Position.Y < -5 then
+                    targetCFrame = targetCFrame + Vector3.new(0, 15, 0)
+                end
+
+                hrp.CFrame = hrp.CFrame:Lerp(targetCFrame, 0.4)
+                hrp.AssemblyLinearVelocity = Vector3.new(0, 0, 0)
+                hrp.AssemblyAngularVelocity = Vector3.new(0, 0, 0)
+            else
+                if AutoResetOnTargetDead and TargetWasAlive then
+                    TargetWasAlive = false
+                    HasFiredM2OnTele = false
+                    Notification("⚡ MỤC TIÊU ĐÃ CHẾT", "Đang tự động reset nhân vật...")
+                    DoubleResetPlayer()
+                end
+            end
+        end
+    end
+end)
+
+task.spawn(function()
+    while true do
+        task.wait(0.2)
+        for _, p in pairs(Players:GetPlayers()) do 
+            if p ~= Player and p.Character then
+                local hrp = p.Character:FindFirstChild("HumanoidRootPart")
+                if hrp then 
+                    if IsHitboxAll and not IgnoreList[p.Name] then 
+                        if hrp.Size ~= Vector3.new(HBS, HBS, HBS) then
+                            hrp.Size = Vector3.new(HBS, HBS, HBS)
+                            hrp.Transparency = 0.7
+                            hrp.CanCollide = false 
+                        end
+                    else 
+                        if hrp.Size ~= Vector3.new(2, 2, 1) then
+                            hrp.Size = Vector3.new(2, 2, 1)
+                            hrp.Transparency = 1
+                            hrp.CanCollide = true 
+                        end
+                    end 
+                end
+            end 
+        end
+    end
+end)
+
+task.spawn(function()
+    while true do
+        if IsBlockComboActive and CombatRemote then
+            pcall(function() CombatRemote:FireServer("Block", true); ActionRemote:FireServer("Block", true) end)
+            task.wait(0.05)
+            pcall(function()
+                CombatRemote:FireServer("Block", false)
+                if ActionRemote then ActionRemote:FireServer("Block", false) end
+            end)
+            task.wait(0.05)
+        else
+            task.wait(0.2)
+        end
+    end
+end)
+
+task.spawn(function() 
+    while true do 
+        if SpamEActive then 
+            VIM:SendKeyEvent(true, Enum.KeyCode.E, false, game)
+            task.wait(0.5)
+            VIM:SendKeyEvent(false, Enum.KeyCode.E, false, game)
+            task.wait(0.05) 
+        else
+            task.wait(0.2)
+        end 
+    end 
+end)
+
+UI(); UpdateList(); UpdateTargetDropdown()
+Players.PlayerAdded:Connect(function() task.wait(1); UpdateList(); UpdateTargetDropdown() end)
+Players.PlayerRemoving:Connect(function(player) 
+    IgnoreList[player.Name] = nil 
+    local foundIndex = table.find(ProtectedPlayers, player)
+    if foundIndex then table.remove(ProtectedPlayers, foundIndex) end
+    if SelectedTargetPlayer == player then SelectedTargetPlayer = nil end
+    if SelectedProtectPlayer == player then SelectedProtectPlayer = nil end
+    UpdateList(); UpdateTargetDropdown() 
+end)
