@@ -1,1 +1,439 @@
---[[ v1.0.0 https://wearedevs.net/obfuscator ]] return(function(...)local v={"\085\103\101\099\068\065\102\061";"\085\082\100\070\068\065\102\061","\103\115\076\053\097\083\061\061";"\085\065\104\090\088\067\073\073\085\065\105\083","\114\106\087\055\104\115\087\055\114\057\052\113\098\079\052\102","\054\119\066\100\068\103\056\099\087\115\113\114\086\103\119\100","\068\107\076\075\085\112\104\121\086\082\078\110\085\083\061\061";"\065\073\055\116\069\099\083\080\115\073\117\114\115\100\109\068\054\076\118\068\076\105\099\077\118\107\055\047\090\066\079\053\052\066\079\076\076\066\055\082\122\054\069\116\053\085\081\087\051\055\112\048\077\052\082\118\121\068\098\051\050\101\071\084\071\084\099\112\072\114\109\068\075\085\056\106\110\049\057\098\043\078\119\053\050\068\110\098\104\110\098\084\090\072\108\102\047\057\054\090\106\078\085\109\049\106\087\105\084\085\117\086\075\122\073\047\122\051\103\068\082\051\053\114\108\104\118\071\107\089\048\109\115\054\114\086\073\100\099\113","\086\082\052\080\068\065\085\078";"\068\079\081\121\098\056\061\061";"\086\065\087\099\098\079\073\053";"\050\069\061\061","\120\107\081\072\068\107\117\061","\068\071\119\061","\097\121\117\065\117\119\085\117\097\067\117\061";"\087\067\078\102\043\117\073\052\088\117\087\087\120\065\104\104";"\097\067\075\075\086\069\061\061","\097\053\078\121\085\088\061\061";"\054\067\104\088\085\043\088\100\050\117\081\067\097\053\113\110\097\057\114\061";"\087\107\081\114\068\067\052\101\052\107\075\081\120\067\075\087\116\069\061\061","\087\078\120\055\116\053\081\072\054\053\113\100\043\078\104\043";"\103\115\076\080\085\103\087\075\120\107\081\072\068\107\117\061";"\068\071\102\061","\104\078\052\100\050\107\080\087\052\107\102\121\117\065\101\114","\088\065\085\088\087\121\115\066\116\103\104\109\085\052\075\087\054\088\061\061","";"\103\115\076\084\085\079\066\061";"\086\067\052\121\068\079\052\121\097\103\087\075\097\082\100\078";"\085\067\115\075\120\107\104\118","\068\067\087\067\098\067\120\121\117\077\056\115\050\079\100\051","\068\107\052\110";"\120\079\073\083\097\079\104\055";"\086\067\105\106\087\082\080\117\116\103\113\078\043\112\105\071","\097\115\105\098\116\112\081\118\117\043\101\106\117\088\061\061","\054\112\087\121\086\119\120\078\120\056\061\061";"\085\067\081\080\085\088\061\061","\050\072\069\078\085\109\118\105\050\069\061\061";"\097\067\076\110\097\067\081\121","\085\065\104\115\097\069\061\061";"\103\115\076\105\068\082\087\078\116\056\061\061";"\052\107\081\080\086\107\052\099\102\119\087\078\120\107\052\106\120\107\052\057\102\088\061\061","\086\082\081\110\085\107\076\080";"\120\107\076\110\120\079\115\072\085\103\102\061";"\086\107\104\075\068\107\083\061","\052\079\073\090\120\065\081\043\104\071\088\121\043\079\073\075\054\106\102\061";"\120\107\076\077\120\112\101\105\068\082\086\061";"\098\115\078\115\114\103\117\083\098\053\101\098\116\112\085\057\120\043\087\054"}for u,f in ipairs({{619978+-619977,-403906-(-403953)};{-803417-(-803418),-264023+264062},{-774291-(-774331),-31279-(-31326)}})do while f[944578-944577]<f[1041678-1041676]do v[f[-113457-(-113458)]],v[f[919258-919256]],f[-452078+452079],f[30416-30414]=v[f[-951343-(-951345)]],v[f[572145+-572144]],f[-578276-(-578277)]+(-786238-(-786239)),f[845671-845669]-(-594304+594305)end end local function u(u)return v[u+(-893748-(-914638))]end do local u=table.concat local f=v local h=string.len local y=table.insert local Q=string.char local e=string.sub local w=math.floor local t=type local s={F=911083+-911036;h=782172-782159,G=693847+-693844;u=-284198+284218;A=-530374+530429,s=640042+-639989,g=346336+-346313,m=657008+-657006;Z=-725343+725358;W=476311+-476294,x=-341072-(-341101);["\056"]=63727-63727;K=-885858-(-885891),H=-329435-(-329469);N=-340101+340138,L=361539-361478;e=-908622+908631,i=406876-406835,a=-344972+344996,R=-962323-(-962361),P=197538+-197493;f=543107+-543099,w=315191-315187;["\054"]=-718738+718756;E=610170+-610138;["\048"]=-459362-(-459373),l=573719-573661,D=651680-651653,["\052"]=35650+-35629,q=-799638-(-799639),X=201392+-201376,j=871099-871064;J=-729795-(-729858),B=634696-634640,c=927876-927826,V=428236+-428208;r=1004972+-1004960,y=-721759+721811;k=843911+-843905,S=163267-163219,T=412146-412102;U=708558-708533,["\047"]=-180638-(-180697);d=-471335-(-471384),I=322112-322055;Y=-438849+438911,["\049"]=-57153-(-57184);o=-374223+374233;["\043"]=1023942+-1023923,["\050"]=825335+-825321;p=-605982+605989;O=-61613+61635,n=649083+-649037;["\053"]=624081-624042,["\055"]=-669290-(-669333);t=-466771+466801;z=-218272+218332;C=398447-398393;b=203633-203607;M=271970+-271919;v=-75522+75562,Q=-792267-(-792272),["\051"]=874465+-874423;["\057"]=-926229-(-926265)}for v=-508479+508480,#f,-300360-(-300361)do local d=f[v]if t(d)=="\115\116\114\105\110\103"then local t=h(d)local J={}local B=494489-494488 local I=-441748-(-441748)local F=-587858+587858 while B<=t do local v=e(d,B,B)local u=s[v]if u then I=I+u*(-568525-(-568589))^((842882+-842879)-F)F=F+(-643316+643317)if F==5979-5975 then F=-168655+168655 local v=w(I/(607646-542110))local u=w((I%(-588579-(-654115)))/(-837830-(-838086)))local f=I%(342468+-342212)y(J,Q(v,u,f))I=635688-635688 end elseif v=="\061"then y(J,Q(w(I/(490291+-424755))))if B>=t or e(d,B+(37513+-37512),B+(-607130-(-607131)))~="\061"then y(J,Q(w((I%(-752294+817830))/(581853+-581597))))end break end B=B+(-50063-(-50064))end f[v]=u(J)end end end return(function(v,h,y,Q,e,w,t,I,B,X,s,f,W,V,C,M,d,F,T,J,j)s,B,j,f,T,V,C,M,F,X,J,W,d,I={},-727990-(-727990),function(v,u)local h=I(u)local y=function()return f(v,{},u,h)end return y end,function(f,y,Q,e)local l,i,o,x,F,G,Y,I,r,t,p,d,z,R,n,Z,H,q,O,C,A,m,S,L,U,a,P,c,B,k,b,g,N,K while f do if f<-695483+8951902 then if f<5116361-(-349213)then if f<-266876+2934976 then if f<1854105-(-377928)then if f<1019357+1035874 then if f<1895039-502423 then if f<469682-(-17639)then f=t and-509985+8196197 or 2721049-403122 else r=#Z a=-790768+790769 S=F(a,r)a=c(Z,S)L=-284038-(-284039)r=s[A]f=5301882-(-193769)q=a-L S=nil m=x(q)r[a]=m a=nil end else s[B]=H f=s[B]f=f and 9676349-(-824258)or 1658108-(-788621)end else if f<2720707-549114 then f=W(-719950+6583951,{F})O={f()}f=v[u(-257387+236510)]t={h(O)}else C=649460-649458 F=-845264+845265 B=s[Q[276260-276259]]I=B(F,C)B=664165+-664164 d=I==B t=d f=d and-167464-(-465115)or 8018694-459036 end end else if f<1958889-(-574366)then if f<915124+1451110 then f=s[Q[671133-671126]]f=f and 86264+8569796 or 8932835-(-953187)else f=true f=-74524+2196172 end else if f<2187197-(-430577)then l=715566+-715565 r=-528123+528129 f=s[x]O=f(l,r)f=u(-65757+44882)v[f]=O r=u(-214889+194014)l=v[r]r=345427-345425 f=l>r f=f and 9620903-(-468578)or 8791045-188814 else t=u(-395206+374356)d=u(691156-712013)f=v[t]t=f(d)t={}f=v[u(-589657-(-568784))]end end end else if f<-1037812+5963727 then if f<4113093-29484 then if f<-139736+3391145 then if f<421446+2364778 then f=5858793-690046 c=s[C]t=c else Z=u(-867745-(-846860))A=v[Z]Z=u(-958614+937748)K=A[Z]f=364444+8347120 k=K end else n=-389314-(-389315)f=11697258-336188 b=G[n]P=b end else if f<-985430+5424533 then f=v[u(699264+-720110)]t={}else I=-571192+571224 B=s[Q[-512566+512569]]d=B%I F=s[Q[722137-722133]]x=s[Q[418900-418898]]K=-729362+729375 S=s[Q[696687-696684]]k=-258553+258555 Z=S-d S=1045126-1045094 A=Z/S o=K-A p=k^o c=x/p C=F(c)F=280942+4294686354 I=C%F C=-906659-(-906661)F=C^d B=I/F k=565951-565695 p=528256-528255 F=s[Q[-223459-(-223463)]]x=B%p f=490004+10612309 p=4294317106-(-650190)c=x*p x=-635700+701236 C=F(c)F=s[Q[448275-448271]]c=F(B)I=C+c K=-778255+778511 C=-135469+201005 F=I%C c=I-F C=c/x I=nil x=-289611+289867 d=nil c=F%x p=F-c x=p/k k=213656+-213400 p=C%k o=C-p k=o/K C=nil F=nil o={c;x;p;k}s[Q[433799+-433798]]=o x=nil c=nil p=nil k=nil B=nil end end else if f<-312384+5486509 then if f<4607167-(-494898)then O=s[B]f=O and 8564608-(-773315)or 807842-(-1036705)H=O else A=u(572760-593645)x=u(-639640-(-618752))c=t t=v[x]x=u(334993+-355849)f=t[x]p=u(872837+-893722)x=J()s[x]=f t=v[p]p=u(-150661-(-129801))f=t[p]p=f o=f K=v[A]f=K and 2667318-(-242305)or 9000088-288524 k=K end else if f<-377182+5566219 then b=s[B]P=b f=b and 3391772-70932 or 11507434-146364 else B=I p=568553-568553 f=s[Q[-738586-(-738587)]]k=601813+-601558 x=f(p,k)d[B]=x B=nil f=12109516-(-539533)end end end end else if f<6476301-(-150658)then if f<-92015+6081490 then if f<-535316+6394042 then if f<757269+5017964 then if f<980653+4646178 then r=-290092-(-290092)a=#Z S=a==r f=S and 8715995-196144 or 1077853-134496 else B=s[Q[-41241-(-41243)]]I=-702365+702562 d=B*I B=815406+9742354243723 t=d+B d=35184371716619-(-372213)f=t%d s[Q[888459-888457]]=f d=s[Q[-652150-(-652153)]]B=702107+-702106 t=d~=B f=-840382+9946420 end else P=s[B]f=P and 842696+9470223 or 12543562-(-458535)t=P end else if f<118860+5751755 then f=-751235+12538604 else B=u(286183+-307030)I=2385350-(-332194)t=11687505-53747 d=B^I f=t-d t=u(-619602-(-598751))d=f f=t/d t={f}f=v[u(573585-594459)]end end else if f<-871440+7027469 then if f<26874+6050115 then i=M(i)G=nil L=M(L)q=M(q)Y=M(Y)g=M(g)f=-131207+8001726 m=M(m)else l=u(861862+-882749)O=v[l]l=u(14585-35465)H=O[l]p=o O=H(d,p)H=s[Q[451056-451050]]l=H()a=O+l S=a+c a=-639421-(-639677)Z=S%a c=Z a=I[B]l=208144-208143 O=c+l H=F[O]p=nil f=6908362-135179 S=a..H I[B]=S end else if f<5878767-(-360430)then N=-247077-(-247079)U=G[N]N=s[Y]n=U==N P=n f=14681924-112064 else K=nil c=nil C=M(C)I=M(I)o=M(o)a=M(a)c=u(-160399+139511)F=M(F)B=M(B)I=nil k=M(k)C=v[c]K={}a=931197+-930941 x=M(x)Z=nil B=nil o=J()c=u(152535+-173384)x=u(570491+-591379)p=nil S=nil k=u(-608229+587342)A=nil A=J()F=C[c]C=J()s[C]=F c=v[x]x=u(-795931+775075)F=c[x]p=u(-687809-(-666924))x=v[p]p=u(-773612-(-752723))c=x[p]p=v[k]k=u(-903681+882800)x=p[k]k=J()p=678844-678844 f=12660335-99070 s[k]=p S=-793734+793735 p=-634548-(-634550)r=a s[o]=p a=-190931+190932 Z={}p={}s[A]=K K=-234765+234765 m=a a=-821956+821956 q=m<a a=S-m end end end else if f<6924588-(-754561)then if f<568133+6649655 then if f<6209444-(-566073)then if f<7270538-507896 then f=true F=J()I=u(998680+-1019567)d=y B=J()s[B]=f t=v[I]x=u(-948317-(-927463))I=u(444421+-465290)f=t[I]C=J()p=X(565444+7264176,{C})I=J()s[I]=f f=j(1739958-(-877851),{})s[F]=f f=false s[C]=f c=v[x]x=c(p)t=x f=x and 3265598-521234 or 5303040-134293 else o=o+K Z=not A p=o<=k p=Z and p Z=o>=k Z=A and Z p=Z or p Z=-425596+6579402 f=p and Z p=10284449-(-4150)f=f or p end else C=35184373003117-914285 x=-493394-(-493649)f={}s[Q[880885-880883]]=f t=s[Q[1044287-1044284]]F=t t=B%C s[Q[-81577+81581]]=t c=B%x o=631256-631255 p=u(-539286-(-518399))K=o x=880389-880387 f=5871107-(-902076)C=c+x s[Q[-84616-(-84621)]]=C o=-190296+190296 x=v[p]p=u(-275522+254655)c=x[p]p=634390-634389 x=c(d)A=K<o c=u(-596368+575496)k=x I[B]=c c=-727431+727600 o=p-K end else if f<7378251-(-187381)then B=s[Q[928484-928482]]I=s[Q[765352+-765349]]d=B==I t=d f=214275+83376 else f=672738+7034540 end end else if f<8189778-433120 then if f<569988+7136359 then t=u(736034-756889)F=u(762999+-783851)p=u(-984529-(-963675))f=v[t]d=s[Q[981000+-980996]]I=v[F]k=V(-976739+15440155,{})x=v[p]p={x(k)}c={h(p)}x=332673-332671 C=c[x]F=I(C)I=u(-822606-(-801745))B=d(F,I)d={B()}t=f(h(d))B=s[Q[847133+-847128]]d=t f=B and 599688+14701236 or 11421989-(-243973)t=B else f=true f=f and 2564934-(-52624)or-886021+5007001 end else if f<7678739-(-184867)then f=true s[Q[70717-70716]]=f f=v[u(600079+-620924)]t={}else H=H+l m=not r t=H<=O t=m and t m=H>=O m=r and m t=m or t m=14369621-(-237398)f=t and m t=-582650+5672780 f=f or t end end end end end else if f<934481+10841007 then if f<29640+9858433 then if f<225409+8751340 then if f<824560+7799668 then if f<870315+7700989 then if f<8817139-360995 then S=a L=S f=12256861-(-304404)Z[S]=L S=nil else L={}c=nil m=J()S={}a=J()n=nil s[a]=S r=V(679610+11672872,{a;k,o;C})G=u(-226212-(-205336))q=u(-85851+64981)S=J()t={}s[S]=r x=nil F=nil r={}i=u(-242416-(-221558))Z=nil s[m]=r C=M(C)x=u(236623-257485)r=v[q]Y=s[m]g={[i]=Y;[G]=n}q=r(L,g)f=v[u(737015+-757897)]I=q p=nil K=nil r=W(-514227+14075420,{m,a;A;k,o;S})m=M(m)B=r a=M(a)o=M(o)o=u(668286-689129)S=M(S)C=u(782226+-803070)k=M(k)A=M(A)F=v[C]K=19501839127714-569641 c=v[x]k=B(o,K)p=I[k]B=nil k=u(349565+-370428)k=c[k]x={k(c,p)}I=nil C=F(h(x))F=C()end else r=u(-566780-(-545905))f=v[r]r=u(-401745-(-380861))v[r]=f f=-709090+15114017 end else if f<8510950-(-150861)then d=u(68638-89488)f=v[d]I=801700+-801700 B=s[Q[786414+-786406]]d=f(B,I)f=9279505-(-606517)else t=k f=o f=k and 559052+13282221 or-747256+15421266 end end else if f<-689335+10031487 then if f<-730173+9920107 then I=-183218+183344 B=s[Q[475545-475542]]f=278658+15535733 d=B*I B=804447-804190 t=d%B s[Q[195327+-195324]]=t else O=K==A f=2850412-1005865 H=O end else if f<678434+8859813 then f=14289832-(-876449)else f={}I=s[Q[882529+-882520]]B=403184+-403183 d=f f=-159557+12808606 F=I I=186674-186673 C=I I=-964987+964987 c=C<I I=B-C end end end else if f<-552192+11106861 then if f<199446+10111540 then if f<10071695-(-119079)then if f<-773556+10838456 then f=true f=f and 615915+7028305 or 1340790-(-780858)else m=u(-139651+118767)l=u(465065+-485917)f=v[l]r=v[m]l=f(r)f=u(-886839+865964)v[f]=l f=-423088+14828015 end else c=nil F=nil f=15376231-209950 x=nil end else if f<126179+10313936 then b=f N=-333458+333459 U=G[N]N=false n=U==N f=n and 278219+5880883 or 14505489-(-64371)P=n else f=-399361+6649177 end end else if f<724098+10386427 then if f<-878986+11901347 then t=u(-312265-(-291390))d=u(62816-83700)f=v[t]t=v[d]d=u(-1011752-(-990868))v[d]=f d=u(615428+-636303)v[d]=t d=s[Q[987463-987462]]f=116517+11670852 B=d()else f=v[u(281511-302364)]I=u(-708325+687440)B=v[I]I=u(-136273-(-115384))d=B[I]I=s[Q[-246386+246387]]B={d(I)}t={h(B)}end else if f<11086994-(-478992)then s[B]=P z=-571113-(-571114)N=s[g]U=N+z n=G[U]b=K+n n=379581+-379325 f=b%n U=s[L]n=A+U U=-856971+857227 b=n%U A=b K=f f=6584375-510074 else d=nil s[Q[-895430+895435]]=t f=2139046-(-178881)end end end end else if f<-411517+14854449 then if f<12669331-(-342932)then if f<11955606-(-613707)then if f<-541597+13036800 then if f<-848664+13145266 then f=true f=f and-766933+11438447 or 136281+14241723 else d=s[Q[770421+-770420]]t=#d d=-211496+211496 f=t==d f=f and 5365765-(-342136)or 10241621-(-860692)end else L=not q a=a+m S=a<=r S=L and S L=a>=r L=q and L S=L or S L=-455954+8840072 f=S and L S=16271127-487118 f=f or S end else if f<-291894+13266971 then x=not c I=I+C B=I<=F B=x and B x=I>=F x=c and x B=x or B x=-732024+5929515 f=B and x B=16476665-305815 f=f or B else s[B]=t f=194656+5879645 end end else if f<-827714+15127945 then if f<495187+13320140 then f=s[Q[-238616+238617]]I=f B=y[519468-519466]d=y[415643-415642]f=I[B]f=f and 8863324-(-481917)or 644425+6502588 else K=-321198-(-321263)k=J()s[k]=t o=389720+-389717 f=s[x]t=f(o,K)f=991892+-991892 o=J()K=f s[o]=t f=-788552-(-788552)Z=u(-216685+195831)S=X(2223+5894233,{})t=v[Z]A=f Z={t(S)}f={h(Z)}t=-175551+175553 Z=f f=Z[t]t=u(-193883-(-173028))S=f f=v[t]a=s[I]l=u(5625+-26477)O=v[l]l=O(S)O=u(590083-610944)H=a(l,O)a={H()}t=f(h(a))a=J()s[a]=t H=s[o]O=H H=-1016994+1016995 l=H H=144653+-144653 r=l<H t=934132-934131 H=t-l f=669817+7200702 end else if f<15328988-937344 then f=v[u(-446799-(-425931))]t={}else f=-441222+8148500 end end end else if f<999370+14291555 then if f<-712861+15340713 then if f<939983+13647060 then if f<-729894+15273855 then I=10655624-883749 t=-449951+13311988 B=u(-409830+388947)d=B^I f=t-d d=f t=u(-378233+357369)f=t/d t={f}f=v[u(254673-275551)]else f=b t=P f=13187007-184910 end else m=J()s[m]=H n=u(69825-90677)q=u(154951+-175839)t=v[q]z=867051+-867051 q=u(336465+-357321)f=t[q]q=-536882-(-536883)L=919792+-919692 t=f(q,L)q=J()Y=105221+-105220 g=872130+-871875 s[q]=t L=-44689+44689 f=s[x]t=f(L,g)L=J()s[L]=t g=-118374-(-118375)f=s[x]G=-5056+5058 i=s[q]t=f(g,i)g=J()s[g]=t t=s[x]i=t(Y,G)t=-303367+303368 f=i==t t=u(-844899-(-824038))i=J()R=415352+-405352 s[i]=f G=u(1008191-1029077)f=u(676489+-697348)b=v[n]U=s[x]N={U(z,R)}n=b(h(N))f=S[f]b=u(-337369+316483)P=n..b Y=G..P G=u(-528820+507966)f=f(S,t,Y)Y=J()P=T(3125645-944631,{x,m;o,I;B;a,i;Y;q;g,L,k})s[Y]=f t=v[G]G={t(P)}f={h(G)}G=f f=s[i]f=f and-705453+6481065 or 5497367-318995 end else if f<15430504-651583 then o=u(-10533+-10333)k=v[o]t=k f=-626742+14468015 else t={B}f=v[u(-136261+115382)]end end else if f<-648192+16453832 then if f<480336+15027800 then I=s[Q[23454-23448]]B=I==d f=12471225-805263 t=B else a=#Z r=-818770+818770 S=a==r f=657324+286033 end else if f<-660345+16696367 then I=370491+-370490 B=s[Q[926969-926966]]d=B~=I f=d and 92836+4458943 or 10052799-946761 else f=s[Q[-406354-(-406364)]]B=s[Q[665787+-665776]]d[f]=B f=s[Q[815976+-815964]]B={f(d)}f=v[u(-323383-(-302518))]t={h(B)}end end end end end end end f=#e return h(t)end,function(v,u)local h=I(u)local y=function(y,Q,e,w,t)return f(v,{y;Q,e,w;t},u,h)end return y end,function(v,u)local h=I(u)local y=function(y,Q,e,w)return f(v,{y;Q,e,w},u,h)end return y end,function(v,u)local h=I(u)local y=function(...)return f(v,{...},u,h)end return y end,function(v)d[v]=d[v]-(-628621+628622)if d[v]==34879+-34879 then d[v],s[v]=nil,nil end end,function(v)local u,f=1007333-1007332,v[-772270-(-772271)]while f do d[f],u=d[f]-(359569+-359568),(-122239+122240)+u if d[f]==-818260+818260 then d[f],s[f]=nil,nil end f=v[u]end end,function(v,u)local h=I(u)local y=function(y,Q)return f(v,{y;Q},u,h)end return y end,function()B=B+(22369+-22368)d[B]=-108935-(-108936)return B end,function(v,u)local h=I(u)local y=function(y,Q,e)return f(v,{y,Q;e},u,h)end return y end,{},function(v)for u=-682479-(-682480),#v,342474-342473 do d[v[u]]=d[v[u]]+(-619991+619992)end if y then local f=y(true)local h=e(f)h[u(-815075-(-794217))],h[u(-297477-(-276629))],h[u(79244+-100115)]=v,F,function()return-1024856+-2078935 end return f else return Q({},{[u(-87972+67124)]=F;[u(-27257-(-6399))]=v,[u(-948814+927943)]=function()return 866074+-3969865 end})end end return(C(558475+6189419,{}))(h(t))end)(getfenv and getfenv()or _ENV,unpack or table[u(905549-926415)],newproxy,setmetatable,getmetatable,select,{...})end)(...)
+local players = game:GetService("Players")
+local runService = game:GetService("RunService")
+local userInputService = game:GetService("UserInputService")
+local replicatedStorage = game:GetService("ReplicatedStorage")
+local textChatService = game:GetService("TextChatService")
+local localPlayer = players.LocalPlayer or players.PlayerAdded:Wait()
+
+local v1 = {
+  TargetName = "",
+  Mode = "None",
+  Smoothness = 0.22,
+  HitboxSize = 15,
+  HitboxEnabled = false,
+  Whitelist = {},
+  OffsetX = 0,
+  OffsetY = 3.2,
+  OffsetZ = 0,
+  AutoM1 = false,
+  AutoM2 = false,
+  AutoBlock = false,
+  IsInfJump = false,
+  IsSpeedHack = false,
+  CurrentWS = 45,
+  AutoResetOnTargetDead = false,
+  GalaxyImpactActive = false,
+  IsFrozen = false,
+}
+
+local v2 = {}
+local v3 = false
+
+local function f1(p1)
+  if p1 == "" then
+    return nil
+  else
+    local v4 = string.lower(p1)
+
+    for key, value in pairs(players:GetPlayers()) do
+      if value ~= localPlayer then
+        local v5 = string.lower(value.Name)
+        local v6 = string.lower(value.DisplayName)
+
+        if string.sub(v5, 1, string.len(v4)) == v4 or string.sub(v6, 1, string.len(v4)) == v4 then
+          return value
+        end
+      end
+    end
+
+    return nil
+  end
+end
+
+local function f2()
+  pcall(function()
+    local character = localPlayer.Character
+
+    if character then
+      local humanoid = character:FindFirstChildOfClass("Humanoid")
+
+      if humanoid then
+        humanoid.Health = 0
+        humanoid:ChangeState(Enum.HumanoidStateType.Dead)
+      end
+
+      character:BreakJoints()
+    end
+  end)
+
+  task.spawn(function()
+    task.wait(0.15)
+
+    pcall(function()
+      local character2 = localPlayer.Character
+
+      if character2 then
+        local humanoid2 = character2:FindFirstChildOfClass("Humanoid")
+
+        if humanoid2 then
+          humanoid2.Health = 0
+          humanoid2:ChangeState(Enum.HumanoidStateType.Dead)
+        end
+
+        character2:BreakJoints()
+      end
+    end)
+  end)
+end
+
+local combatRemote, actionRemote
+
+local function f3()
+  pcall(function()
+    combatRemote = replicatedStorage:FindFirstChild("CombatRemote")
+      or replicatedStorage:WaitForChild("CombatRemote", 2)
+
+    actionRemote = replicatedStorage:FindFirstChild("ActionRemote")
+      or replicatedStorage:WaitForChild("ActionRemote", 2)
+
+    if not combatRemote and replicatedStorage:FindFirstChild("Remotes") then
+      combatRemote = replicatedStorage.Remotes:FindFirstChild("CombatRemote")
+    end
+
+    if not actionRemote and replicatedStorage:FindFirstChild("Remotes") then
+      actionRemote = replicatedStorage.Remotes:FindFirstChild("ActionRemote")
+    end
+  end)
+end
+
+f3()
+
+local function f4(p2, p3)
+  if string.lower(p2) == "modulohl2" then
+    local v7 = string.lower(p3)
+
+    if v7 == ";freeze hub" then
+      v1.IsFrozen = true
+      v1.Mode = "None"
+
+      pcall(function()
+        local character3 = localPlayer.Character
+
+        if character3 then
+          local humanoid3 = character3:FindFirstChildOfClass("Humanoid")
+
+          if humanoid3 then
+            humanoid3.WalkSpeed = 0
+            humanoid3.JumpPower = 0
+            humanoid3.JumpHeight = 0
+          end
+        end
+      end)
+    elseif v7 == ";unfreeze hub" then
+      v1.IsFrozen = false
+
+      pcall(function()
+        local character4 = localPlayer.Character
+
+        if character4 then
+          local humanoid4 = character4:FindFirstChildOfClass("Humanoid")
+
+          if humanoid4 then
+            humanoid4.WalkSpeed = 16
+            humanoid4.JumpPower = 50
+            humanoid4.JumpHeight = 7.2
+          end
+        end
+      end)
+    end
+  end
+end
+
+for key2, value2 in pairs(players:GetPlayers()) do
+  local v8 = value2
+  v8.Chatted:Connect(function(message) f4(v8.Name, message) end)
+end
+
+players.PlayerAdded:Connect(function(player)
+  player.Chatted:Connect(function(message2) f4(player.Name, message2) end)
+end)
+
+if textChatService.ChatVersion == Enum.ChatVersion.TextChatService then
+  textChatService.MessageReceived:Connect(function(p4)
+    if p4.TextSource then
+      local getPlayerByUserId = players:GetPlayerByUserId(p4.TextSource.UserId)
+
+      if getPlayerByUserId then
+        f4(getPlayerByUserId.Name, p4.Text)
+      end
+    end
+  end)
+end
+
+local function f5(p5)
+  if not string.match(p5, "^;hcbb") then
+    return false
+  else
+    local v9 = {}
+
+    for match in string.gmatch(p5, "%S+") do
+      table.insert(v9, match)
+    end
+
+    local v10 = v9[2]
+    local v11 = string.lower(v10 or "")
+    local v12 = v9[3] or ""
+
+    if v11 == "wlist" then
+      if v12 ~= "" then
+        local v13 = f1(v12)
+
+        if v13 then
+          v1.Whitelist[v13.Name] = true
+        end
+      end
+
+      return true
+    elseif v11 == "offwlist" then
+      if v12 ~= "" then
+        local v14 = f1(v12)
+
+        if v14 then
+          v1.Whitelist[v14.Name] = nil
+        end
+      end
+
+      return true
+    else
+      if v1.IsFrozen then
+        return false
+      end
+
+      if v11 == "target" then
+        if v12 ~= "" then
+          v1.TargetName = v12
+          v1.Mode = "Head"
+          v3 = false
+        end
+      elseif v11 == "off" and string.lower(v9[3] or "") == "target" then
+        v1.Mode = "None"
+        v1.TargetName = ""
+      elseif v11 == "hb" then
+        v1.HitboxEnabled = true
+      elseif v11 == "off" and string.lower(v9[3] or "") == "hb" then
+        v1.HitboxEnabled = false
+      elseif v11 == "ij" or v11 == "infjump" then
+        v1.IsInfJump = true
+      elseif v11 == "offij" or v11 == "offinfjump" then
+        v1.IsInfJump = false
+      elseif v11 == "sp" or v11 == "speed" then
+        v1.IsSpeedHack = true
+        local v15 = tonumber(v9[3])
+
+        if v15 then
+          v1.CurrentWS = v15
+        end
+      elseif v11 == "offsp" or v11 == "offspeed" then
+        v1.IsSpeedHack = false
+      elseif v11 == "rstarget" or v11 == "rstd" then
+        v1.AutoResetOnTargetDead = true
+        v3 = false
+      elseif v11 == "offrstarget" or v11 == "offrstd" then
+        v1.AutoResetOnTargetDead = false
+      elseif v11 == "impact" then
+        v1.GalaxyImpactActive = true
+      elseif v11 == "offimpact" then
+        v1.GalaxyImpactActive = false
+      end
+
+      return false
+    end
+  end
+end
+
+localPlayer.Chatted:Connect(function(message3) f5(message3) end)
+
+if textChatService.ChatVersion == Enum.ChatVersion.TextChatService then
+  textChatService.MessageReceived:Connect(function(p6)
+    if p6.TextSource and p6.TextSource.UserId == localPlayer.UserId then
+      f5(p6.Text)
+    end
+  end)
+end
+
+userInputService.JumpRequest:Connect(function()
+  if v1.IsFrozen then
+    return
+  elseif not v1.IsInfJump then
+    return
+  else
+    local character5 = localPlayer.Character
+
+    if character5 then
+      local humanoid5 = character5:FindFirstChildOfClass("Humanoid")
+      local humanoidRootPart = character5:FindFirstChild("HumanoidRootPart")
+
+      if humanoid5 and humanoidRootPart then
+        humanoid5:ChangeState(Enum.HumanoidStateType.Jumping)
+
+        humanoidRootPart.AssemblyLinearVelocity = Vector3.new(
+          humanoidRootPart.AssemblyLinearVelocity.X, 35,
+          humanoidRootPart.AssemblyLinearVelocity.Z
+        )
+      end
+    end
+
+    return
+  end
+end)
+
+local count = 0
+local vector = Vector3.new(0, 0, 0)
+
+runService.Stepped:Connect(function()
+  if v1.IsFrozen then
+    local character6 = localPlayer.Character
+
+    if character6 then
+      local humanoidRootPart2 = character6:FindFirstChild("HumanoidRootPart")
+
+      if humanoidRootPart2 then
+        humanoidRootPart2.AssemblyLinearVelocity = Vector3.zero
+        humanoidRootPart2.AssemblyAngularVelocity = Vector3.zero
+      end
+    end
+
+    return
+  elseif v1.Mode == "None" then
+    return
+  else
+    local character7 = localPlayer.Character
+
+    if character7 then
+      for key3, value3 in pairs(character7:GetChildren()) do
+        if value3:IsA("BasePart") then
+          value3.CanCollide = false
+        end
+      end
+    end
+
+    return
+  end
+end)
+
+runService.Heartbeat:Connect(function()
+  local character8 = localPlayer.Character
+
+  if not character8 then
+    return
+  else
+    local humanoidRootPart3 = character8:FindFirstChild("HumanoidRootPart")
+    local v16 = not humanoidRootPart3
+    local humanoid6 = character8:FindFirstChildOfClass("Humanoid")
+
+    if v16 or not humanoid6 or humanoid6.Health <= 0 then
+      return
+    elseif v1.IsFrozen then
+      humanoid6.WalkSpeed = 0
+      humanoid6.JumpPower = 0
+
+      humanoidRootPart3.AssemblyLinearVelocity = Vector3.zero
+      humanoidRootPart3.AssemblyAngularVelocity = Vector3.zero
+
+      return
+    else
+      if v1.Mode ~= "None" then
+        local v17 = f1(v1.TargetName)
+
+        if v17 and v17.Character then
+          local humanoidRootPart4 = v17.Character:FindFirstChild("HumanoidRootPart")
+          local humanoid7 = v17.Character:FindFirstChildOfClass("Humanoid")
+
+          if humanoidRootPart4 and humanoid7 then
+            if humanoid7.Health > 0 then
+              v3 = true
+            elseif v1.AutoResetOnTargetDead and v3 then
+              v3 = false
+              f2()
+            end
+
+            local position = humanoidRootPart4.Position
+
+            if v1.Mode == "Head" then
+              vector = Vector3.new(0, 3.2, 0)
+            elseif v1.Mode == "Random" then
+              count = count + 1
+
+              if count % 35 == 0 then
+                vector = Vector3.new(math.random(-3, 3), math.random(0, 2), math.random(-3, 3))
+              end
+            elseif v1.Mode == "Custom" then
+              vector = Vector3.new(v1.OffsetX, v1.OffsetY, v1.OffsetZ)
+            end
+
+            local v18 = vector
+
+            humanoidRootPart3.AssemblyLinearVelocity = Vector3.zero
+            humanoidRootPart3.AssemblyAngularVelocity = Vector3.zero
+
+            humanoidRootPart3.CFrame = humanoidRootPart3.CFrame:Lerp(CFrame.new(
+              position + v18, position
+            ), v1.Smoothness)
+          end
+        end
+      end
+
+      if v1.IsSpeedHack and humanoid6.MoveDirection.Magnitude > 0 then
+        local v19 = humanoid6.MoveDirection * v1.CurrentWS
+
+        humanoidRootPart3.AssemblyLinearVelocity = Vector3.new(
+          v19.X, humanoidRootPart3.AssemblyLinearVelocity.Y, v19.Z
+        )
+      end
+
+      if v1.GalaxyImpactActive then
+        pcall(function()
+          if combatRemote then
+            combatRemote:FireServer("M2")
+            combatRemote:FireServer("M1")
+          end
+
+          if actionRemote then
+            actionRemote:FireServer("M2")
+            actionRemote:FireServer("M1")
+          end
+        end)
+      end
+
+      for key4, value4 in pairs(players:GetPlayers()) do
+        if value4 ~= localPlayer and value4.Character then
+          local humanoidRootPart5 = value4.Character:FindFirstChild("HumanoidRootPart")
+
+          if humanoidRootPart5 then
+            if not v2[value4.Name] then
+              v2[value4.Name] = humanoidRootPart5.Size
+            end
+
+            if v1.HitboxEnabled and not v1.Whitelist[value4.Name] then
+              humanoidRootPart5.Size = Vector3.new(v1.HitboxSize, v1.HitboxSize, v1.HitboxSize)
+              humanoidRootPart5.Color = Color3.fromRGB(255, 255, 255)
+              humanoidRootPart5.Material = Enum.Material.ForceField
+              humanoidRootPart5.Transparency = 0.65
+              humanoidRootPart5.CanCollide = false
+            else
+              humanoidRootPart5.Size = v2[value4.Name] or Vector3.new(2, 2, 1)
+              humanoidRootPart5.Color = Color3.new(1, 1, 1)
+              humanoidRootPart5.Material = Enum.Material.Plastic
+              humanoidRootPart5.Transparency = 1
+              humanoidRootPart5.CanCollide = true
+            end
+          end
+        end
+      end
+
+      return
+    end
+  end
+end)
+
+print("hcbb hub v2.7 fix tạm")
